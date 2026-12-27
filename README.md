@@ -8,6 +8,14 @@ Transcription happens in your browser with [TinyASR](https://huggingface.co/Tele
 
 The first time is slow. Your browser loads a tiny tiny first model to detect the voicem, and then downloads the weights of another tiny second model, from Hugging Face, about 40 MB per language group, and keeps both. If it guesses wrong, set it in your own settings, under "Preferences", "Dictation".
 
+## Speed
+
+Words show up while you talk, and the last ones land less than half a second after you stop (on an Apple M3 in Chrome). 
+
+## Languages
+
+73 languages: Afrikaans, Albanian, Amharic, Arabic, Armenian, Assamese, Azerbaijani, Bashkir, Belarusian, Bengali, Bosnian, Bulgarian, Burmese, Cantonese, Chinese, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, Georgian, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Kannada, Kazakh, Khmer, Korean, Kurdish, Kyrgyz, Lao, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi, Mongolian, Norwegian, Odia, Persian, Polish, Portuguese, Punjabi, Romanian, Russian, Serbian, Sinhala, Slovak, Slovenian, Spanish, Swedish, Tajik, Tamil, Tatar, Telugu, Thai, Turkish, Turkmen, Ukrainian, Urdu, Uzbek and Vietnamese.
+
 ## Install
 
 ```sh
