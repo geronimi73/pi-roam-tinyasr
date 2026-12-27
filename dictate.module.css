@@ -1,0 +1,15 @@
+/* The line above the composer that shows what dictation is doing, placed by `dictate.tsx`. */
+
+.line {
+	position: fixed;
+	z-index: 1;
+	box-sizing: border-box;
+	padding: var(--semantic-dimension-space-padding-small) var(--semantic-dimension-space-padding-medium);
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-surface);
+	box-shadow: var(--semantic-shadow-popup);
+	font: var(--semantic-typography-ui-secondary);
+	overflow-wrap: anywhere;
+	pointer-events: none;
+}
