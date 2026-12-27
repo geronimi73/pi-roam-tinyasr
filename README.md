@@ -14,4 +14,12 @@ pi-roam plugin install git:github.com/geronimi73/pi-roam-tinyasr
 
 ## License
 
-GPL-3.0-or-later, like [tinyasr](https://github.com/dkaraush/tinyasr), whose engine (ASI-optimized) it ships. The engine's source, our changes to it and the credits for the models are in [`engine`](engine/README.md).
+This plugin is licensed under the [GNU General Public License v3.0 or later](LICENSE), like [tinyasr](https://github.com/dkaraush/tinyasr), the speech recognition engine it ships in a modified version. The engine's source, our changes to it and the credits for the models are in [`engine`](engine/README.md).
+
+The models are GPL-3.0-or-later too. From their license notes:
+
+- The models were trained primarily on [YODAS v3](https://huggingface.co/datasets/espnet/yodas3) (ESPnet, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), a corpus of Creative Commons-licensed YouTube audio. See the dataset card for per-source attribution.
+- Voice activity detection uses [Silero VAD](https://github.com/snakers4/silero-vad) (MIT).
+- The Uzbek model was trained in collaboration with [kotib.ai](https://kotib.ai/), which contributed to dataset collection and benchmarking.
+
+If you distribute an app with this engine or its models, its authors ask you to release your app's source code too.
