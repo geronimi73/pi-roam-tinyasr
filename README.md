@@ -6,7 +6,7 @@ Adds a microphone button to your pi roam. Press it, talk, and hopefully the righ
 
 Transcription happens in your browser with [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR). Model weights are pulled once for each language, nothing else crosses the wire. Audio stays on your device. In my case that's a shitty iphone 13 mini.
 
-The first time is slow. Your browser loads a tiny tiny first model to detect the voicem, and then downloads the weights of another tiny second model, from Hugging Face, about 40 MB per language group, and keeps both. If it guesses wrong, set it in your own settings, under "Preferences", "Dictation".
+The first time is slow. Your browser loads a tiny tiny first model to detect the voice, and then downloads the weights of another tiny second model, from Hugging Face, about 40 MB per language group, and keeps both. If it guesses wrong, set it in your own settings, under "Preferences", "Dictation".
 
 ## Speed
 
