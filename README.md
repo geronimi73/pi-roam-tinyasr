@@ -2,6 +2,8 @@
 
 Adds a microphone button to your pi roam. Press it, talk, and hopefully the right words land in your message. 
 
+<img width="495" height="368" alt="shapes at 26-12-27 19 53 26" src="https://github.com/user-attachments/assets/7eae52fe-259e-4255-a099-3b51be1c914c" />
+
 Transcription happens in your browser with [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR). Model weights are pulled once for each language, nothing else crosses the wire. Audio stays on your device. In my case that's a shitty iphone 13 mini.
 
 The first time is slow. Your browser loads a tiny tiny first model to detect the voicem, and then downloads the weights of another tiny second model, from Hugging Face, about 40 MB per language group, and keeps both. If it guesses wrong, set it in your own settings, under "Preferences", "Dictation".
