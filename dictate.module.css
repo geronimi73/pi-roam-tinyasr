@@ -1,4 +1,22 @@
-/* The line above the composer that shows what dictation is doing, placed by `dictate.tsx`. */
+/* The microphone button, and the line above the composer that shows what dictation is doing, placed by `dictate.tsx`. */
+
+/* On touch screens: room to Send, and a larger area to tap that grows away from it. */
+@media (any-pointer: coarse) {
+	.microphone {
+		position: relative;
+		margin-inline-end: 16px;
+	}
+
+	.microphone::after {
+		position: absolute;
+		inset-block: 50% auto;
+		inset-inline-end: 0;
+		inline-size: 44px;
+		block-size: 44px;
+		translate: 0 -50%;
+		content: "";
+	}
+}
 
 .line {
 	position: fixed;

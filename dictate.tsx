@@ -69,6 +69,7 @@ export function Dictate({ insert, focus }: ComposerButtonProps) {
 			<IconButton
 				aria-label={t(on ? "stop" : "dictate")}
 				aria-pressed={on}
+				className={styles.microphone}
 				disabled={stage.kind === "finishing" || stage.kind === "loadingRest"}
 				hierarchy="tertiary"
 				onClick={on ? stop : start}
