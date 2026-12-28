@@ -1,7 +1,7 @@
 {
 	"name": "geronimo-tinyasr",
 	"version": "0.1.0",
-	"description": "Dictate your messages. Speech becomes text in your browser, no audio leaves your device.",
+	"description": "Speak your messages. Speech becomes text in your browser, no audio leaves your device.",
 	"keywords": [
 		"pi-roam-plugin"
 	],

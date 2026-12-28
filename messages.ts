@@ -4,9 +4,9 @@ import { tinyasrPlugin } from "./plugin.ts";
 
 export const messages = tinyasrPlugin.messages({
 	en: {
-		dictate: "Dictate",
+		dictate: "Voice input",
 		send: "Send",
-		stop: "Stop dictating",
+		stop: "Stop voice input",
 		starting: "Starting…",
 		downloading: (got: number, total: number) =>
 			`Downloading the speech model, ${got} of ${total} MB. You can already talk.`,
@@ -16,7 +16,7 @@ export const messages = tinyasrPlugin.messages({
 		finishing: "Writing the rest…",
 		nothingHeard: "No speech heard.",
 		micInsecure: "The microphone only works on an https page or on localhost.",
-		micUnsupported: "This browser can't dictate.",
+		micUnsupported: "This browser doesn't support voice input.",
 		micMissing: "No microphone found.",
 		micRefused: "The microphone is blocked. Allow it for this page in your browser.",
 		micFramed:
@@ -24,15 +24,15 @@ export const messages = tinyasrPlugin.messages({
 		micFailed: "The microphone couldn't be opened.",
 		downloadFailed: "The speech model couldn't be downloaded. Check your connection and try again.",
 		engineFailed: "The speech model stopped working. Try again.",
-		group: "Dictation",
+		group: "Voice input (TinyASR)",
 		language: "Spoken language",
-		languageHint: "The language you dictate in.",
+		languageHint: "The language you speak.",
 		detect: "Detect from the first words",
 	},
 	de: {
-		dictate: "Diktieren",
+		dictate: "Spracheingabe",
 		send: "Senden",
-		stop: "Diktat beenden",
+		stop: "Spracheingabe beenden",
 		starting: "Startet…",
 		downloading: (got: number, total: number) =>
 			`Sprachmodell wird geladen, ${got} von ${total} MB. Du kannst schon sprechen.`,
@@ -42,7 +42,7 @@ export const messages = tinyasrPlugin.messages({
 		finishing: "Schreibt den Rest…",
 		nothingHeard: "Keine Sprache erkannt.",
 		micInsecure: "Das Mikrofon funktioniert nur auf einer https-Seite oder auf localhost.",
-		micUnsupported: "Dieser Browser kann nicht diktieren.",
+		micUnsupported: "Dieser Browser unterstützt keine Spracheingabe.",
 		micMissing: "Kein Mikrofon gefunden.",
 		micRefused: "Das Mikrofon ist gesperrt. Erlaube es für diese Seite in deinem Browser.",
 		micFramed:
@@ -51,9 +51,9 @@ export const messages = tinyasrPlugin.messages({
 		downloadFailed:
 			"Das Sprachmodell konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.",
 		engineFailed: "Das Sprachmodell ist ausgefallen. Versuche es noch einmal.",
-		group: "Diktat",
+		group: "Spracheingabe (TinyASR)",
 		language: "Gesprochene Sprache",
-		languageHint: "Die Sprache, in der du diktierst.",
+		languageHint: "Die Sprache, die du sprichst.",
 		detect: "An den ersten Worten erkennen",
 	},
 });

@@ -2,6 +2,6 @@
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "geronimo.tinyasr",
 	"version": "0.1.0",
-	"title": "TinyASR dictation",
-	"description": "Dictate your messages. Speech becomes text in your browser, no audio leaves your device."
+	"title": "Voice input (TinyASR)",
+	"description": "Speak your messages. Speech becomes text in your browser, no audio leaves your device."
 }

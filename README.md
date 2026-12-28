@@ -1,4 +1,4 @@
-# TinyASR dictation for pi roam
+# Voice input (TinyASR) for pi roam
 
 Adds a microphone button to your pi roam. Press it, talk, and hopefully the right words land in your message. 
 
@@ -6,15 +6,27 @@ Adds a microphone button to your pi roam. Press it, talk, and hopefully the righ
 
 Transcription happens in your browser with [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR). Model weights are pulled once for each language, nothing else crosses the wire. Audio stays on your device. In my case that's a shitty iphone 13 mini.
 
-The first time is slow. Your browser loads a tiny tiny first model to detect the voice, and then downloads the weights of another tiny second model, from Hugging Face, about 40 MB per language group, and keeps both. If it guesses wrong, set it in your own settings, under "Preferences", "Dictation".
+The first time is slow. Your browser loads a tiny tiny first model to detect the voice, and then downloads the weights of another tiny second model, from Hugging Face, about 40 MB per language group, and keeps both.
 
 ## Speed
 
 Words show up while you talk, and the last ones land less than half a second after you stop (on an Apple M3 in Chrome). 
 
-## Languages
+## Supported Languages
 
 73 languages: Afrikaans, Albanian, Amharic, Arabic, Armenian, Assamese, Azerbaijani, Bashkir, Belarusian, Bengali, Bosnian, Bulgarian, Burmese, Cantonese, Chinese, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, Georgian, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Kannada, Kazakh, Khmer, Korean, Kurdish, Kyrgyz, Lao, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi, Mongolian, Norwegian, Odia, Persian, Polish, Portuguese, Punjabi, Romanian, Russian, Serbian, Sinhala, Slovak, Slovenian, Spanish, Swedish, Tajik, Tamil, Tatar, Telugu, Thai, Turkish, Turkmen, Ukrainian, Urdu, Uzbek and Vietnamese.
+
+## Your language
+
+The language is detected from your first words. 
+
+If it always guesses wrong or annoys you in any other way, then set your language:
+
+1. Click your name in the corner of pi roam (on a phone: burger icon on top right)
+2. Open "Preferences".
+3. Under "Voice input (TinyASR)", set "Spoken language".
+
+It's a personal setting, everyone on the same pi roam picks their own.
 
 ## Install
 
