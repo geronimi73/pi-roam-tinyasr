@@ -1,30 +1,62 @@
-// The row of the person's preferences that picks the language they dictate in.
+// The rows of the person's preferences that pick the languages they dictate in.
 
-import { useMessages } from "@earendil-works/pi-roam/v1/web";
+import { Button } from "@earendil-works/elanor-react";
+import { ErrorLine, useAction, useMessages, ValueRow } from "@earendil-works/pi-roam/v1/web";
 import {
 	PreferenceChoice,
 	type PreferenceControlProps,
 	usePreference,
 } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useMemo } from "react";
-import { MODEL_OF, SpokenLanguage } from "./languages.ts";
+import { MODEL_OF, SpokenLanguages } from "./languages.ts";
 import { messages } from "./messages.ts";
 
-/** The value that stands for "detect". */
-const DETECT = "";
-
-/** Picks the spoken language, saved at once. */
-export function LanguagePicker(named: PreferenceControlProps) {
-	const [language, set] = usePreference(SpokenLanguage);
+/** Adds a spoken language or removes one, saved at once. */
+export function LanguagesPicker(named: PreferenceControlProps) {
+	const [picked, set] = usePreference(SpokenLanguages);
 	const { t } = useMessages(messages);
+	const removal = useAction();
 	const languages = useMemo(namedLanguages, []);
 	return (
-		<PreferenceChoice
-			onPick={(next, ctx) => set(next === DETECT ? null : next, ctx)}
-			options={[{ value: DETECT, label: t("detect") }, ...languages]}
-			value={language ?? DETECT}
-			{...named}
-		/>
+		<>
+			<PreferenceChoice
+				onPick={(added, ctx) => set([...picked, added], ctx)}
+				options={languages.filter(({ value }) => !picked.includes(value))}
+				placeholder={t(picked.length === 0 ? "detect" : "addLanguage")}
+				value={null}
+				{...named}
+			/>
+			{languages
+				.filter(({ value }) => picked.includes(value))
+				.map(({ value, label }) => (
+					<ValueRow
+						control={
+							<Button
+								aria-label={t("removeLanguage", label)}
+								density="compact"
+								hierarchy="tertiary"
+								onClick={() =>
+									void removal.run((ctx) =>
+										set(
+											picked.filter((language) => language !== value),
+											ctx,
+										),
+									)
+								}
+							>
+								{t("remove")}
+							</Button>
+						}
+						key={value}
+						label={label}
+					/>
+				))}
+			{removal.error === undefined ? null : (
+				<li>
+					<ErrorLine text={removal.error} />
+				</li>
+			)}
+		</>
 	);
 }
 

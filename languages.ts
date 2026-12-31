@@ -1,6 +1,6 @@
-// The languages people can dictate in, the model that hears each, and the person's choice among them.
+// The languages people can dictate in, the model that hears each, and the ones a person picked.
 
-import { nul, str, union } from "@earendil-works/pi-roam/v1";
+import { arr, str } from "@earendil-works/pi-roam/v1";
 import { tinyasrPlugin } from "./plugin.ts";
 
 /** The models on Hugging Face, each with the languages it hears. */
@@ -49,9 +49,10 @@ export const MODEL_OF: Readonly<Record<string, string>> = Object.fromEntries(
 	Object.entries(LANGUAGES_OF).flatMap(([model, languages]) => languages.map((language) => [language, model])),
 );
 
-/** The language a person dictates in; `null`: detected from the first words. */
-export const SpokenLanguage = tinyasrPlugin.preference("language", {
-	version: 1,
-	schema: union([str({ max: 20 }), nul()]),
-	default: null,
+/** The languages a person dictates in: the first words tell which of them is spoken; none: which of all. */
+export const SpokenLanguages = tinyasrPlugin.preference<string[]>("language", {
+	version: 2,
+	schema: arr(str({ max: 20 }), { max: 100 }),
+	default: [],
+	migrate: (old) => (typeof old === "string" ? [old] : []),
 });

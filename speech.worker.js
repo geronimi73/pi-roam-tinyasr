@@ -42,7 +42,8 @@ self.onmessage = ({ data }) => {
 		drop();
 		run = {
 			id: data.id,
-			language: data.language,
+			languages: data.languages,
+			language: data.languages.length === 1 ? data.languages[0] : null,
 			sound: new Float32Array(RATE * 8),
 			length: 0,
 			detectAt: DETECT_FIRST,
@@ -130,7 +131,7 @@ function forget(of, count) {
 /** Sets the language of `of` once enough speech was heard to tell. */
 function detect(of) {
 	if (of.length === 0 || (of.length < of.detectAt && !of.finished)) return;
-	const found = detectedLanguage(of.sound.subarray(0, of.length));
+	const found = detectedLanguage(of.sound.subarray(0, of.length), of.languages);
 	if (found === undefined) {
 		// Only silence so far: keep the last second, a word may have begun in it.
 		if (of.length > RATE) forget(of, of.length - RATE);
@@ -229,15 +230,18 @@ async function startDetector(of) {
 	detector = { pointer, candidates: known.filter((language) => language in setup.models).join(",") };
 }
 
-/** The language spoken in `pcm` and how sure that is; none without speech. */
-function detectedLanguage(pcm) {
+/** Which of `languages` (none: of all) is spoken in `pcm` and how sure that is; none without speech. */
+function detectedLanguage(pcm, languages) {
 	return withFloats(pcm, (sound) =>
-		withText(detector.candidates, (candidates) =>
+		withText(languages.join(",") || detector.candidates, (candidates) =>
 			withRoom(32, (language) =>
 				withRoom(4, (sure) => {
 					const found = engine.tinylid_detect(detector.pointer, sound, pcm.length, candidates, language, 32, sure);
 					if (found !== 1) return undefined;
-					return { language: textAt(language), sure: new Float32Array(engine.memory.buffer, sure, 1)[0] };
+					return {
+						language: textAt(language).split("-", 1)[0],
+						sure: new Float32Array(engine.memory.buffer, sure, 1)[0],
+					};
 				}),
 			),
 		),

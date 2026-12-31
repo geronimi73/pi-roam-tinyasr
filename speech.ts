@@ -32,8 +32,8 @@ let worker: Worker | undefined;
 let idle: ReturnType<typeof setTimeout> | undefined;
 let last = 0;
 
-/** Starts a dictation in `language` (`null`: detected); a newer one ends the one before. */
-export function startSpeech(language: string | null, report: (event: SpeechEvent) => void): Speech {
+/** Starts a dictation in one of `languages` (none: of all); a newer one ends the one before. */
+export function startSpeech(languages: readonly string[], report: (event: SpeechEvent) => void): Speech {
 	clearTimeout(idle);
 	worker ??= startWorker();
 	const running = worker;
@@ -61,7 +61,7 @@ export function startSpeech(language: string | null, report: (event: SpeechEvent
 		},
 		{ signal: stop.signal },
 	);
-	running.postMessage({ kind: "start", id, language: language !== null && language in MODEL_OF ? language : null });
+	running.postMessage({ kind: "start", id, languages: languages.filter((language) => language in MODEL_OF) });
 	return {
 		push: (pcm) => running.postMessage({ kind: "push", id, pcm }, [pcm.buffer]),
 		finish: () => running.postMessage({ kind: "finish", id }),

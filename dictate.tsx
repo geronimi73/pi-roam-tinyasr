@@ -9,7 +9,7 @@ import { type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useSta
 import { createPortal } from "react-dom";
 import styles from "./dictate.module.css";
 import { useHeldSend } from "./hold-send.ts";
-import { SpokenLanguage } from "./languages.ts";
+import { SpokenLanguages } from "./languages.ts";
 import { messages } from "./messages.ts";
 import { type Microphone, MicrophoneError, type MicrophoneProblem, openMicrophone } from "./microphone.ts";
 import { type Speech, type SpeechEvent, startSpeech } from "./speech.ts";
@@ -35,14 +35,14 @@ const ENDED_MS = 8_000;
 
 /** Turns dictation on and off. */
 export function Dictate({ insert, focus }: ComposerButtonProps) {
-	const [language] = usePreference(SpokenLanguage);
+	const [languages] = usePreference(SpokenLanguages);
 	const { t } = useMessages(messages);
 	const button = useRef<HTMLButtonElement>(null);
 	const write = (text: string) => {
 		insert(text);
 		keepCaret(button.current, focus);
 	};
-	const { stage, start, stop, onOver } = useDictation(language, write);
+	const { stage, start, stop, onOver } = useDictation(languages, write);
 	const release = useHeldSend(button, isRunning(stage), stop);
 	useLayoutEffect(() => {
 		onOver.current = release;
@@ -89,7 +89,7 @@ function isRunning({ kind }: Stage): boolean {
 }
 
 /** One dictation at a time in this composer, ended when the composer goes; `onOver` is called once it is over. */
-function useDictation(language: string | null, write: (text: string) => void) {
+function useDictation(languages: readonly string[], write: (text: string) => void) {
 	const [stage, setStage] = useState<Stage>(OFF);
 	const running = useRef<Dictation>(undefined);
 	const latest = useRef(write);
@@ -117,8 +117,8 @@ function useDictation(language: string | null, write: (text: string) => void) {
 			if (next.kind === "off" || next.kind === "ended")
 				onOver.current?.({ send: next.kind === "off" || next.why === "nothingHeard" });
 		};
-		running.current = dictate(language, show, (text) => latest.current(text));
-	}, [language]);
+		running.current = dictate(languages, show, (text) => latest.current(text));
+	}, [languages]);
 	const stop = useCallback(() => running.current?.stop(), []);
 	return { stage, start, stop, onOver };
 }
@@ -137,7 +137,7 @@ function keepCaret(button: HTMLElement | null, focus: () => void): void {
 type Dictation = { readonly stop: () => void; readonly cancel: () => void };
 
 /** Opens the microphone and writes what is said with `write`. */
-function dictate(language: string | null, show: (stage: Stage) => void, write: (text: string) => void): Dictation {
+function dictate(languages: readonly string[], show: (stage: Stage) => void, write: (text: string) => void): Dictation {
 	let state: "opening" | "on" | "ending" | "over" = "opening";
 	let microphone: Microphone | undefined;
 	let speech: Speech | undefined;
@@ -188,7 +188,7 @@ function dictate(language: string | null, show: (stage: Stage) => void, write: (
 			}
 			microphone = opened;
 			state = "on";
-			speech = startSpeech(language, heard);
+			speech = startSpeech(languages, heard);
 		} catch (error) {
 			over({ kind: "ended", why: error instanceof MicrophoneError ? error.problem : "engineFailed" });
 		}
