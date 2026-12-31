@@ -1,4 +1,4 @@
-// The plugin on the server: keeps each person's language, serves the scripts that run beside the page, and lets the
+// The plugin on the server: keeps each person's languages, serves the scripts that run beside the page, and lets the
 // page run the engine and fetch its models.
 
 import { readFile } from "node:fs/promises";
@@ -6,7 +6,7 @@ import { pluginFile } from "@earendil-works/chord/plugins";
 import { contribute, defineFacet } from "@earendil-works/pi-roam/v1";
 import { Http, type HttpResponse } from "@earendil-works/pi-roam/v1/server";
 import { Preferences } from "@earendil-works/pi-roam/v1/server/preferences";
-import { SpokenLanguage } from "./languages.ts";
+import { SpokenLanguages } from "./languages.ts";
 import { tinyasrPlugin } from "./plugin.ts";
 import { SCRIPTS } from "./scripts.ts";
 
@@ -17,7 +17,7 @@ const PAGE_CSP: Readonly<Record<string, readonly string[]>> = {
 };
 
 export default defineFacet((host, self) => {
-	self.contribute(Preferences, [SpokenLanguage]);
+	self.contribute(Preferences, [SpokenLanguages]);
 	const routes = Object.fromEntries(
 		// Public: the browser asks for them without the sign-in, and they hold nothing private.
 		Object.entries(SCRIPTS).map(([file, path]) => [

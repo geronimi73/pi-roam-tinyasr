@@ -18,13 +18,15 @@ Words show up while you talk, and the last ones land less than half a second aft
 
 ## Your language
 
-The language is detected from your first words. 
+The language is detected from your first words, among all 73. 
 
-If it always guesses wrong or annoys you in any other way, then set your language:
+If it guesses wrong or annoys you in any other way, then pick the languages you speak:
 
 1. Click your name in the corner of pi roam (on a phone: burger icon on top right)
 2. Open "Preferences".
-3. Under "Voice input (TinyASR)", set "Spoken language".
+3. Under "Voice input (TinyASR)", add them to "Spoken languages".
+
+With one language nothing is detected. With several, the first words only tell which of those it is.
 
 It's a personal setting, everyone on the same pi roam picks their own.
 

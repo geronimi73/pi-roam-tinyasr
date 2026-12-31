@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### Added
+
+- pick several spoken languages: the first words are detected among those only
+
 ### Changed
 
 - microphone button is easier to hit on mobile
