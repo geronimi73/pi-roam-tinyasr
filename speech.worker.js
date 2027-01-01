@@ -238,10 +238,7 @@ function detectedLanguage(pcm, languages) {
 				withRoom(4, (sure) => {
 					const found = engine.tinylid_detect(detector.pointer, sound, pcm.length, candidates, language, 32, sure);
 					if (found !== 1) return undefined;
-					return {
-						language: textAt(language).split("-", 1)[0],
-						sure: new Float32Array(engine.memory.buffer, sure, 1)[0],
-					};
+					return { language: textAt(language), sure: new Float32Array(engine.memory.buffer, sure, 1)[0] };
 				}),
 			),
 		),

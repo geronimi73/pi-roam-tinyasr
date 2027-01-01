@@ -60,10 +60,14 @@ export function LanguagesPicker(named: PreferenceControlProps) {
 	);
 }
 
-/** Every language by its name in the browser's language, sorted. */
+/** Every language by its name in the browser's language, a form after it ("Kurdish (Sorani)"), sorted. */
 function namedLanguages(): { readonly value: string; readonly label: string }[] {
 	const names = new Intl.DisplayNames(navigator.languages, { type: "language" });
 	return Object.keys(MODEL_OF)
-		.map((value) => ({ value, label: names.of(value) ?? value }))
+		.map((value) => {
+			const [language, form] = value.split("-");
+			const name = names.of(language) ?? language;
+			return { value, label: form === undefined ? name : `${name} (${form})` };
+		})
 		.sort((a, b) => a.label.localeCompare(b.label));
 }

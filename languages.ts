@@ -26,7 +26,7 @@ const LANGUAGES_OF: Readonly<Record<string, readonly string[]>> = {
 	ar: ["ar"],
 	he: ["he"],
 	fa: ["fa"],
-	ku: ["ku"],
+	ku: ["ku-Sorani", "ku-Kurmanji"],
 	"hi-mr-ur": ["hi", "mr", "ur"],
 	"gu-bn-pa-si-or-as": ["gu", "pa", "si", "or", "as"],
 	bn: ["bn"],
@@ -51,8 +51,15 @@ export const MODEL_OF: Readonly<Record<string, string>> = Object.fromEntries(
 
 /** The languages a person dictates in: the first words tell which of them is spoken; none: which of all. */
 export const SpokenLanguages = tinyasrPlugin.preference<string[]>("language", {
-	version: 2,
+	version: 3,
 	schema: arr(str({ max: 20 }), { max: 100 }),
 	default: [],
-	migrate: (old) => (typeof old === "string" ? [old] : []),
+	migrate: (old, from) => withKurdishForms(from === 1 ? (typeof old === "string" ? [old] : []) : (old as string[])),
 });
+
+/** Kurdish picked before it had two forms becomes both, so the first words tell which one is spoken. */
+function withKurdishForms(languages: readonly string[]): string[] {
+	return [
+		...new Set(languages.flatMap((language) => (language === "ku" ? ["ku-Sorani", "ku-Kurmanji"] : [language]))),
+	];
+}
